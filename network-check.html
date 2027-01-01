@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>네트워크 점검 - 원더시스템</title>
+    <style>
+        :root {
+            --primary-blue: #1e40af;
+            --primary-orange: #ea580c;
+            --dark-gray: #1e293b;
+            --light-bg: #ffffff;
+            --soft-bg: #f8fafc;
+            --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--dark-gray);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* 헤더 */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: #ffffff;
+            border-bottom: 1px solid #f1f5f9;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary-blue);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span { color: var(--primary-orange); }
+
+        nav { display: flex; gap: 25px; }
+        nav a {
+            text-decoration: none;
+            color: #475569;
+            font-weight: 600;
+            font-size: 15px;
+            transition: color 0.2s;
+        }
+        nav a:hover, nav a.active { color: var(--primary-blue); }
+
+        .contact-btn {
+            background-color: var(--primary-blue);
+            color: #ffffff;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 14px;
+            transition: background-color 0.2s;
+        }
+        .contact-btn:hover { background-color: #1d4ed8; }
+
+        /* 서브 히어로 */
+        .sub-hero {
+            background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+            padding: 50px 20px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .sub-hero-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .hero-text { flex: 1; }
+        .badge {
+            display: inline-block;
+            background-color: #eff6ff;
+            color: var(--primary-blue);
+            font-size: 13px;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 20px;
+            margin-bottom: 14px;
+        }
+
+        .hero-text h1 {
+            font-size: 36px;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 14px;
+            word-break: keep-all;
+        }
+
+        .hero-text h1 span { color: var(--primary-blue); }
+
+        .hero-text p {
+            font-size: 16px;
+            color: #64748b;
+            margin-bottom: 26px;
+            word-break: keep-all;
+        }
+
+        .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+        .btn {
+            padding: 13px 26px;
+            border-radius: 8px;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 15px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: inline-block;
+        }
+        .btn-primary { background-color: var(--primary-blue); color: #ffffff; }
+        .btn-secondary { background-color: var(--primary-orange); color: #ffffff; }
+        .btn-outline {
+            background-color: #ffffff;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+        }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
+
+        .hero-img {
+            width: 300px;
+            height: 240px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #ffffff;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+            padding: 20px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .hero-img img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        /* 공통 컨테이너 */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .section-title-box {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+
+        .section-title {
+            font-size: 26px;
+            font-weight: 800;
+            color: #0f172a;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 45px;
+            height: 3px;
+            background-color: var(--primary-blue);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            font-size: 15px;
+            color: #64748b;
+            margin-top: 8px;
+        }
+
+        /* 주요 서비스 항목 그리드 */
+        .repair-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .repair-card {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 24px;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .repair-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary-blue);
+        }
+
+        .repair-icon {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .repair-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+
+        .repair-card p {
+            font-size: 14px;
+            color: #64748b;
+            word-break: keep-all;
+        }
+
+        /* 진행 절차 */
+        .process-section {
+            background-color: var(--soft-bg);
+            border-top: 1px solid #f1f5f9;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .step-box {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 24px 20px;
+            text-align: center;
+        }
+
+        .step-num {
+            display: inline-block;
+            width: 36px;
+            height: 36px;
+            line-height: 36px;
+            background-color: var(--primary-blue);
+            color: #ffffff;
+            font-weight: 800;
+            border-radius: 50%;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .step-box h4 {
+            font-size: 17px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+
+        .step-box p {
+            font-size: 13px;
+            color: #64748b;
+            word-break: keep-all;
+        }
+
+        /* FAQ 아코디언 */
+        .faq-list {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .faq-item {
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            overflow: hidden;
+            background-color: #ffffff;
+        }
+
+        .faq-q {
+            width: 100%;
+            text-align: left;
+            padding: 18px 20px;
+            background-color: #ffffff;
+            border: none;
+            font-size: 16px;
+            font-weight: 700;
+            color: #0f172a;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-q::after {
+            content: '+';
+            font-size: 20px;
+            color: var(--primary-blue);
+            font-weight: 700;
+        }
+
+        .faq-item.open .faq-q::after { content: '−'; }
+
+        .faq-a {
+            display: none;
+            padding: 0 20px 18px;
+            font-size: 14px;
+            color: #475569;
+            border-top: 1px solid #f1f5f9;
+            padding-top: 14px;
+        }
+
+        .faq-item.open .faq-a { display: block; }
+
+        /* 하단 CTA 배너 */
+        .cta-box {
+            background-color: var(--primary-blue);
+            color: #ffffff;
+            border-radius: 16px;
+            padding: 36px 24px;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .cta-box h3 {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .cta-box p {
+            font-size: 15px;
+            color: #dbeafe;
+            margin-bottom: 22px;
+        }
+
+        /* 푸터 */
+        footer {
+            background-color: #1e293b;
+            color: #94a3b8;
+            padding: 40px 20px;
+            text-align: center;
+            font-size: 14px;
+            border-top: 1px solid #334155;
+        }
+        footer p { margin-bottom: 8px; }
+        footer .footer-tel { font-size: 18px; color: #ffffff; font-weight: 700; }
+
+        /* 반응형 */
+        @media (max-width: 900px) {
+            .sub-hero-inner { flex-direction: column-reverse; text-align: center; }
+            .hero-btns { justify-content: center; }
+            .repair-grid { grid-template-columns: repeat(2, 1fr); }
+            .process-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .header-container { flex-direction: column; gap: 12px; }
+            nav { gap: 15px; flex-wrap: wrap; justify-content: center; }
+            .hero-text h1 { font-size: 28px; }
+        }
+
+        @media (max-width: 540px) {
+            .repair-grid, .process-grid { grid-template-columns: 1fr; }
+            .hero-img { width: 100%; max-width: 280px; height: 200px; }
+            .btn { width: 100%; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <a href="index.html" class="logo">원더<span>시스템</span></a>
+            <nav>
+                <a href="index.html#repair" class="active">수리 서비스</a>
+                <a href="index.html#rental">기기 대여·렌탈</a>
+                <a href="#consult">무료 상담문의</a>
+            </nav>
+            <a href="tel:055-755-7001" class="contact-btn">📞 055-755-7001</a>
+        </div>
+    </header>
+
+    <!-- 서브 히어로 -->
+    <section class="sub-hero">
+        <div class="sub-hero-inner">
+            <div class="hero-text">
+                <span class="badge">기업 · 사무실 · 관공서 · 매장 네트워크</span>
+                <h1><span>네트워크 점검</span>, 끊김 없는 안정적인<br>업무 환경을 구축해 드립니다</h1>
+                <p>인터넷 속도 저하, 잦은 끊김, 사내 공유기·스위칭허브 장애 진단부터<br>사무실 랜공사, 바닥 몰딩 배선 정리, NAS·네트워크 프린터 연동까지 원스톱으로 해결합니다.</p>
+                <div class="hero-btns">
+                    <a href="tel:055-755-7001" class="btn btn-secondary">📞 전화 상담 (055-755-7001)</a>
+                    <a href="index.html" class="btn btn-outline">← 메인으로 돌아가기</a>
+                </div>
+            </div>
+            <div class="hero-img">
+                <img src="img/s4.png" alt="네트워크 점검">
+            </div>
+        </div>
+    </section>
+
+    <!-- 주요 서비스 항목 -->
+    <section class="container">
+        <div class="section-title-box">
+            <h2 class="section-title">주요 네트워크 점검 · 구축 항목</h2>
+            <p class="section-subtitle">정밀 측정 장비로 회선 및 장비 이상을 정확히 진단하고 깔끔하게 시공합니다.</p>
+        </div>
+
+        <div class="repair-grid">
+            <div class="repair-card">
+                <div class="repair-icon">🌐</div>
+                <h3>인터넷 장애 · 속도 저하 진단</h3>
+                <p>갑작스러운 인터넷 끊김, IP 충돌, 루핑 현상 및 특정 PC만 느려지는 네트워크 병목 원인을 신속히 찾아 해결합니다.</p>
+            </div>
+
+            <div class="repair-card">
+                <div class="repair-icon">🔌</div>
+                <h3>사무실 랜공사 · 배선 정리</h3>
+                <p>신규 입주·자리 이동에 따른 UTP 랜선 포설, 바닥 케이블 몰딩 마감, 얽힌 랙(Rack) 및 허브 배선 정리를 깔끔하게 시공합니다.</p>
+            </div>
+
+            <div class="repair-card">
+                <div class="repair-icon">📡</div>
+                <h3>기업용 와이파이(Wi-Fi) · 공유기 세팅</h3>
+                <p>사무실·매장·학원 등 넓은 공간의 음영 지역 없는 메시(Mesh) Wi-Fi 구축 및 기업용 공유기·스위칭허브 최적화를 지원합니다.</p>
+            </div>
+
+            <div class="repair-card">
+                <div class="repair-icon">🖨️</div>
+                <h3>사내 파일 공유 · 네트워크 프린터</h3>
+                <p>사내 폴더 공유 오류 해결, 고정 IP 할당, 복합기·프린터 네트워크 연결 및 스캔(SMB/FTP) 자동 저장 환경을 구축합니다.</p>
+            </div>
+
+            <div class="repair-card">
+                <div class="repair-icon">🔒</div>
+                <h3>네트워크 보안 · 망분리 구성</h3>
+                <p>방화벽 및 해외 IP 차단 설정, 사내 업무망·외부 인터넷망 분리(KVM 스위치 연동), 안전한 사내 서버 및 NAS 구축을 지원합니다.</p>
+            </div>
+
+            <div class="repair-card">
+                <div class="repair-icon">🛠️</div>
+                <h3>정기 유지보수 · 긴급 출동</h3>
+                <p>기업 및 관공서 네트워크 장비의 정기 점검을 통해 장애를 사전에 예방하고, 문제 발생 시 신속하게 현장 출동합니다.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 진행 절차 -->
+    <section class="process-section">
+        <div class="container">
+            <div class="section-title-box">
+                <h2 class="section-title">점검 및 시공 절차</h2>
+                <p class="section-subtitle">현장 환경에 맞춘 체계적인 진단과 깔끔한 마무리를 약속드립니다.</p>
+            </div>
+
+            <div class="process-grid">
+                <div class="step-box">
+                    <div class="step-num">1</div>
+                    <h4>현장 방문 · 상담</h4>
+                    <p>장애 증상이나 사무실 도면·PC 대수를 확인하고 최적의 네트워크 구성 방안을 제안합니다.</p>
+                </div>
+                <div class="step-box">
+                    <div class="step-num">2</div>
+                    <h4>회선 · 장비 정밀 진단</h4>
+                    <p>랜 테스터기와 진단 툴로 케이블 단선, 허브 불량, IP 충돌 여부를 정확히 파악합니다.</p>
+                </div>
+                <div class="step-box">
+                    <div class="step-num">3</div>
+                    <h4>장애 복구 · 배선 시공</h4>
+                    <p>장비 교체, 설정 최적화, 랜선 포설 및 몰딩 마감 작업을 안전하고 깔끔하게 진행합니다.</p>
+                </div>
+                <div class="step-box">
+                    <div class="step-num">4</div>
+                    <h4>속도 테스트 · 사후 관리</h4>
+                    <p>전 좌석 인터넷 속도, 프린터·공유 폴더 정상 작동을 최종 확인한 뒤 완료 보고해 드립니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 자주 묻는 질문 -->
+    <section class="container">
+        <div class="section-title-box">
+            <h2 class="section-title">자주 묻는 질문</h2>
+        </div>
+
+        <div class="faq-list">
+            <div class="faq-item">
+                <button class="faq-q">통신사에서는 회선에 이상이 없다는데 인터넷이 계속 끊겨요.</button>
+                <div class="faq-a">통신사 모뎀 이후 연결된 사내 공유기, 스위칭허브, 노후된 랜선(RJ45 잭 불량) 또는 사내 IP 충돌이 원인인 경우가 많습니다. 현장에 방문하여 내부망 전체를 정밀 점검해 해결해 드립니다.</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-q">사무실 이전을 앞두고 있는데 랜선 공사와 PC 세팅을 같이 할 수 있나요?</button>
+                <div class="faq-a">네, 가능합니다. 사무실 책상 배치에 맞춘 랜선 포설 및 바닥 몰딩 정리부터 PC 설치, 공유기·복합기 네트워크 연결까지 한 번에 진행해 드려 업무 공백을 최소화합니다.</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-q">소규모 사무실이나 매장도 출장 점검이 가능한가요?</button>
+                <div class="faq-a">물론입니다. PC 1~2대 규모의 소규모 사무실, 상가 매장, 학원부터 대규모 기업·관공서까지 규모와 관계없이 진주 및 인근 지역 신속 출장 점검을 지원합니다.</div>
+            </div>
+        </div>
+
+        <div class="cta-box">
+            <h3>느린 인터넷과 복잡한 선 정리로 고민이신가요?</h3>
+            <p>전화 주시면 현장 상황에 맞는 정확한 진단과 합리적인 견적을 안내해 드립니다.</p>
+            <a href="tel:055-755-7001" class="btn btn-secondary">📞 055-755-7001 바로 전화하기</a>
+        </div>
+    </section>
+
+    <!-- 푸터 -->
+    <footer id="consult">
+        <p class="footer-tel">상담 및 출장 접수: 055-755-7001 / 8660</p>
+        <p>원더시스템 | 대표자: 홍*영 | 사업자등록번호: 613-03-43577</p>
+        <p>주소: 경상남도 진주시 동부로169번길 12 윙스타워 A213호 | 이메일: ghost30@naver.com</p>
+        <p style="margin-top: 15px; font-size: 12px; color: #64748b;">© 원더시스템 (WONDER SYSTEM). All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.faq-q').forEach(btn => {
+            btn.addEventListener('click', () => {
+                btn.parentElement.classList.toggle('open');
+            });
+        });
+    </script>
+</body>
+</html>

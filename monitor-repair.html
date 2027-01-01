@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>모니터 수리 - 원더시스템</title>
+    <style>
+        :root {
+            --primary-blue: #1e40af;
+            --primary-orange: #ea580c;
+            --dark-gray: #1e293b;
+            --light-bg: #ffffff;
+            --soft-bg: #f8fafc;
+            --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--dark-gray);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* 헤더 */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: #ffffff;
+            border-bottom: 1px solid #f1f5f9;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary-blue);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span { color: var(--primary-orange); }
+
+        nav { display: flex; gap: 25px; }
+        nav a {
+            text-decoration: none;
+            color: #475569;
+            font-weight: 600;
+            font-size: 15px;
+            transition: color 0.2s;
+        }
+        nav a:hover, nav a.active { color: var(--primary-blue); }
+
+        .contact-btn {
+            background-color: var(--primary-blue);
+            color: #ffffff;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 14px;
+            transition: background-color 0.2s;
+        }
+        .contact-btn:hover { background-color: #1d4ed8; }
+
+        /* 서브 히어로 */
+        .sub-hero {
+            background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+            padding: 50px 20px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .sub-hero-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .hero-text { flex: 1; }
+        .badge {
+            display: inline-block;
+            background-color: #eff6ff;
+            color: var(--primary-blue);
+            font-size: 13px;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 20px;
+            margin-bottom: 14px;
+        }
+
+        .hero-text h1 {
+            font-size: 36px;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 14px;
+            word-break: keep-all;
+        }
+
+        .hero-text h1 span { color: var(--primary-blue); }
+
+        .hero-text p {
+            font-size: 16px;
+            color: #64748b;
+            margin-bottom: 26px;
+            word-break: keep-all;
+        }
+
+        .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+        .btn {
+            padding: 13px 26px;
+            border-radius: 8px;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 15px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: inline-block;
+        }
+        .btn-primary { background-color: var(--primary-blue); color: #ffffff; }
+        .btn-secondary { background-color: var(--primary-orange); color: #ffffff; }
+        .btn-outline {
+            background-color: #ffffff;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+        }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
+
+        .hero-img {
+            width: 300px;
+            height: 240px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #ffffff;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+            padding: 20px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .hero-img img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        /* 공통 컨테이너 */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .section-title-box {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+
+        .section-title {
+            font-size: 26px;
+            font-weight: 800;
+            color: #0f172a;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 45px;
+            height: 3px;
+            background-color: var(--primary-blue);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            font-size: 15px;
+            color: #64748b;
+            margin-top: 8px;
+        }
+
+        /* 주요 수리 항목 그리드 */
+        .repair-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .repair-card {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 24px;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .repair-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary-blue);
+        }
+
+        .repair-icon {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .repair-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+
+        .repair-card p {
+            font-size: 14px;
+            color: #64748b;
+            word-break: keep-all;
+        }
+
+        /* 수리 진행 절차 */
+        .process-section {
+            background-color: var(--soft-bg);
+            border-top: 1px solid #f1f5f9;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .step-box {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 24px 20px;
+            text-align: center;
+        }
+
+        .step-num {
+            display: inline-block;
+            width: 36px;
+            height: 36px;
+            line-height: 36px;
+            background-color: var(--primary-blue);
+            color: #ffffff;
+            font-weight: 800;
+            border-radius: 50%;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .step-box h4 {
+            font-size: 17px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+
+        .step-box p {
+            font-size: 13px;
+            color: #64748b;
+            word-break: keep-all;
+        }
+
+        /* FAQ 아코디언 */
+        .faq-list {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .faq-item {
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            overflow: hidden;
+            background-color: #ffffff;
+        }
+
+        .faq-q {
+            width: 100%;
+            text-align: left;
+            padding: 18px 20px;
+            background-color: #ffffff;
+            border: none;
+            font-size: 16px;
+            font-weight: 700;
+            color: #0f172a;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-q::after {
+            content: '+';
+            font-size: 20px;
+            color: var(--primary-blue);
+            font-weight: 700;
+        }
+
+        .faq-item.open .faq-q::after { content: '−'; }
+
+        .faq-a {
+            display: none;
+            padding: 0 20px 18px;
+            font-size: 14px;
+            color: #475569;
+            border-top: 1px solid #f1f5f9;
+            padding-top: 14px;
+        }
+
+        .faq-item.open .faq-a { display: block; }
+
+        /* 하단 CTA 배너 */
+        .cta-box {
+            background-color: var(--primary-blue);
+            color: #ffffff;
+            border-radius: 16px;
+            padding: 36px 24px;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .cta-box h3 {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .cta-box p {
+            font-size: 15px;
+            color: #dbeafe;
+            margin-bottom: 22px;
+        }
+
+        /* 푸터 */
+        footer {
+            background-color: #1e293b;
+            color: #94a3b8;
+            padding: 40px 20px;
+            text-align: center;
+            font-size: 14px;
+            border-top: 1px solid #334155;
+        }
+        footer p { margin-bottom: 8px; }
+        footer .footer-tel { font-size: 18px; color: #ffffff; font-weight: 700; }
+
+        /* 반응형 */
+        @media (max-width: 900px) {
+            .sub-hero-inner { flex-direction: column-reverse; text-align: center; }
+            .hero-btns { justify-content: center; }
+            .repair-grid { grid-template-columns: repeat(2, 1fr); }
+            .process-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .header-container { flex-direction: column; gap: 12px; }
+            nav { gap: 15px; flex-wrap: wrap; justify-content: center; }
+            .hero-text h1 { font-size: 28px; }
+        }
+
+        @media (max-width: 540px) {
+            .repair-grid, .process-grid { grid-template-columns: 1fr; }
+            .hero-img { width: 100%; max-width: 280px; height: 200px; }
+            .btn { width: 100%; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <a href="index.html" class="logo">원더<span>시스템</span></a>
+            <nav>
+                <a href="index.html#repair" class="active">수리 서비스</a>
+                <a href="index.html#rental">기기 대여·렌탈</a>
+                <a href="#consult">무료 상담문의</a>
+            </nav>
+            <a href="tel:055-755-7001" class="contact-btn">📞 055-755-7001</a>
+        </div>
+    </header>
+
+    <!-- 서브 히어로 -->
+    <section class="sub-hero">
+        <div class="sub-hero-inner">
+            <div class="hero-text">
+                <span class="badge">LCD · LED · 게이밍 · 산업용 모니터</span>
+                <h1><span>모니터 수리</span>, 전원 불량부터 백라이트까지<br>원더시스템이 정확하게 진단합니다</h1>
+                <p>화면 꺼짐, 깜빡임, 어두운 화면, 입력 단자 불량 등 다양한 모니터 고장을<br>부품 단위의 정밀 회로 수리로 합리적인 비용에 해결해 드립니다.</p>
+                <div class="hero-btns">
+                    <a href="tel:055-755-7001" class="btn btn-secondary">📞 전화 상담 (055-755-7001)</a>
+                    <a href="index.html" class="btn btn-outline">← 메인으로 돌아가기</a>
+                </div>
+            </div>
+            <div class="hero-img">
+                <img src="img/s3.png" alt="모니터 수리">
+            </div>
+        </div>
+    </section>
+
+    <!-- 주요 수리 항목 -->
+    <section class="container">
+        <div class="section-title-box">
+            <h2 class="section-title">주요 모니터 수리 항목</h2>
+            <p class="section-subtitle">전원 보드, AD 보드, 백라이트 등 고장 부위만 정확히 수리하여 비용 부담을 줄여드립니다.</p>
+        </div>
+
+        <div class="repair-grid">
+            <div class="repair-card">
+                <div class="repair-icon">⚡</div>
+                <h3>전원 불량 · 화면 꺼짐</h3>
+                <p>전원 LED가 들어오지 않거나 깜빡이며 켜지지 않는 증상, 전원 보드(SMPS) 및 콘덴서 불량을 정밀 수리합니다.</p>
+            </div>
+
+            <div class="repair-card">
+                <div class="repair-icon">💡</div>
+                <h3>백라이트 고장 · 어두운 화면</h3>
+                <p>화면이 희미하게 보이거나 한쪽만 어두워지는 증상, LED 백라이트 바 교체 및 인버터 수리를 진행합니다.</p>
+            </div>
+
+            <div class="repair-card">
+                <div class="repair-icon">🖥️</div>
+                <h3>액정(LCD/LED) 패널 교체</h3>
+                <p>외부 충격으로 인한 액정 파손, 화면 줄감 및 얼룩 발생 시 모델에 맞는 패널 수급 및 교체를 안내해 드립니다.</p>
+            </div>
+
+            <div class="repair-card">
+                <div class="repair-icon">🔌</div>
+                <h3>입력 단자(HDMI · DP) 불량</h3>
+                <p>케이블을 연결해도 '신호 없음'이 뜨거나 헐거워진 HDMI, DP, 전원 어댑터 단자 파손을 깔끔하게 수리합니다.</p>
+            </div>
+
+            <div class="repair-card">
+                <div class="repair-icon">🎨</div>
+                <h3>화면 깜빡임 · 색감 이상</h3>
+                <p>화면이 주기적으로 꺼졌다 켜지거나 색상이 깨져 나오는 메인보드(AD 보드) 및 펌웨어 오류를 점검·수리합니다.</p>
+            </div>
+
+            <div class="repair-card">
+                <div class="repair-icon">🏭</div>
+                <h3>산업용 · 특수 모니터 수리</h3>
+                <p>사무용·게이밍 모니터는 물론 매장 POS 터치 모니터, 산업용 제어 모니터 및 대형 디스플레이 점검을 지원합니다.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 수리 진행 절차 -->
+    <section class="process-section">
+        <div class="container">
+            <div class="section-title-box">
+                <h2 class="section-title">수리 진행 절차</h2>
+                <p class="section-subtitle">불필요한 부품 교체 없이 정확한 진단 후 투명하게 수리합니다.</p>
+            </div>
+
+            <div class="process-grid">
+                <div class="step-box">
+                    <div class="step-num">1</div>
+                    <h4>증상 · 모델명 문의</h4>
+                    <p>모니터 뒷면 모델명과 고장 증상을 알려주시면 수리 가능 여부와 예상 비용을 안내합니다.</p>
+                </div>
+                <div class="step-box">
+                    <div class="step-num">2</div>
+                    <h4>입고 · 회로 정밀 진단</h4>
+                    <p>전원 보드, 메인보드, 백라이트, 패널 상태를 정밀 계측기로 점검하여 원인을 파악합니다.</p>
+                </div>
+                <div class="step-box">
+                    <div class="step-num">3</div>
+                    <h4>수리 · 에이징 테스트</h4>
+                    <p>고객 동의 후 수리를 진행하고, 장시간 화면 출력 테스트(에이징)로 안정성을 검증합니다.</p>
+                </div>
+                <div class="step-box">
+                    <div class="step-num">4</div>
+                    <h4>출고 · 사후 관리</h4>
+                    <p>정상 작동을 함께 확인한 뒤 인계해 드리며, 동일 부위 재발 시 신속하게 A/S를 지원합니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 자주 묻는 질문 -->
+    <section class="container">
+        <div class="section-title-box">
+            <h2 class="section-title">자주 묻는 질문</h2>
+        </div>
+
+        <div class="faq-list">
+            <div class="faq-item">
+                <button class="faq-q">전원 불은 들어오는데 화면이 안 나와요. 수리가 가능한가요?</button>
+                <div class="faq-a">네, 대부분 전원 보드, AD 보드(메인보드), 또는 백라이트 고장인 경우가 많습니다. 패널 자체의 손상이 아니라면 합리적인 비용으로 충분히 수리가 가능합니다.</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-q">액정이 깨졌는데 수리하는 게 나을까요, 새로 사는 게 나을까요?</button>
+                <div class="faq-a">일반 보급형 모니터는 패널 교체 비용이 신제품 가격과 비슷할 수 있어 솔직하게 안내해 드립니다. 다만 고가형·게이밍·산업용 모니터는 패널 교체가 훨씬 경제적이므로 모델명으로 먼저 문의해 주세요.</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-q">수리 기간은 보통 얼마나 걸리나요?</button>
+                <div class="faq-a">전원 보드나 단자 수리 등 일반적인 회로 수리는 당일~1일 이내 완료됩니다. 백라이트나 특수 부품 수급이 필요한 경우 2~3일 정도 소요될 수 있습니다.</div>
+            </div>
+        </div>
+
+        <div class="cta-box">
+            <h3>모니터 화면이 안 나오거나 깜빡이시나요?</h3>
+            <p>버리기 전에 먼저 점검받아 보세요. 합리적인 비용으로 새것처럼 살려드립니다.</p>
+            <a href="tel:055-755-7001" class="btn btn-secondary">📞 055-755-7001 바로 전화하기</a>
+        </div>
+    </section>
+
+    <!-- 푸터 -->
+    <footer id="consult">
+        <p class="footer-tel">상담 및 출장 접수: 055-755-7001 / 8660</p>
+        <p>원더시스템 | 대표자: 홍*영 | 사업자등록번호: 613-03-43577</p>
+        <p>주소: 경상남도 진주시 동부로169번길 12 윙스타워 A213호 | 이메일: ghost30@naver.com</p>
+        <p style="margin-top: 15px; font-size: 12px; color: #64748b;">© 원더시스템 (WONDER SYSTEM). All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.faq-q').forEach(btn => {
+            btn.addEventListener('click', () => {
+                btn.parentElement.classList.toggle('open');
+            });
+        });
+    </script>
+</body>
+</html>

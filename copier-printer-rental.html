@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>프린터 · 복사기 렌탈 - 원더시스템</title>
+    <style>
+        :root {
+            --primary-blue: #1e40af;
+            --primary-orange: #ea580c;
+            --dark-gray: #1e293b;
+            --light-bg: #ffffff;
+            --soft-bg: #f8fafc;
+            --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--dark-gray);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* 헤더 */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: #ffffff;
+            border-bottom: 1px solid #f1f5f9;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary-blue);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span { color: var(--primary-orange); }
+
+        nav { display: flex; gap: 25px; }
+        nav a {
+            text-decoration: none;
+            color: #475569;
+            font-weight: 600;
+            font-size: 15px;
+            transition: color 0.2s;
+        }
+        nav a:hover, nav a.active { color: var(--primary-blue); }
+
+        .contact-btn {
+            background-color: var(--primary-blue);
+            color: #ffffff;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 14px;
+            transition: background-color 0.2s;
+        }
+        .contact-btn:hover { background-color: #1d4ed8; }
+
+        /* 서브 히어로 */
+        .sub-hero {
+            background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+            padding: 50px 20px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .sub-hero-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .hero-text { flex: 1; }
+        .badge {
+            display: inline-block;
+            background-color: #fff7ed;
+            color: var(--primary-orange);
+            font-size: 13px;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 20px;
+            margin-bottom: 14px;
+        }
+
+        .hero-text h1 {
+            font-size: 36px;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 14px;
+            word-break: keep-all;
+        }
+
+        .hero-text h1 span { color: var(--primary-blue); }
+
+        .hero-text p {
+            font-size: 16px;
+            color: #64748b;
+            margin-bottom: 26px;
+            word-break: keep-all;
+        }
+
+        .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+        .btn {
+            padding: 13px 26px;
+            border-radius: 8px;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 15px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: inline-block;
+        }
+        .btn-primary { background-color: var(--primary-blue); color: #ffffff; }
+        .btn-secondary { background-color: var(--primary-orange); color: #ffffff; }
+        .btn-outline {
+            background-color: #ffffff;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+        }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
+
+        .hero-img {
+            width: 320px;
+            height: 240px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #ffffff;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+            padding: 20px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .hero-img img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        /* 공통 컨테이너 */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .section-title-box {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+
+        .section-title {
+            font-size: 26px;
+            font-weight: 800;
+            color: #0f172a;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 45px;
+            height: 3px;
+            background-color: var(--primary-orange);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            font-size: 15px;
+            color: #64748b;
+            margin-top: 8px;
+        }
+
+        /* 주요 렌탈 항목 그리드 */
+        .repair-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .repair-card {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 24px;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .repair-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary-orange);
+        }
+
+        .repair-icon {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .repair-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+
+        .repair-card p {
+            font-size: 14px;
+            color: #64748b;
+            word-break: keep-all;
+        }
+
+        /* 진행 절차 */
+        .process-section {
+            background-color: var(--soft-bg);
+            border-top: 1px solid #f1f5f9;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .step-box {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 24px 20px;
+            text-align: center;
+        }
+
+        .step-num {
+            display: inline-block;
+            width: 36px;
+            height: 36px;
+            line-height: 36px;
+            background-color: var(--primary-orange);
+            color: #ffffff;
+            font-weight: 800;
+            border-radius: 50%;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .step-box h4 {
+            font-size: 17px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+
+        .step-box p {
+            font-size: 13px;
+            color: #64748b;
+            word-break: keep-all;
+        }
+
+        /* FAQ 아코디언 */
+        .faq-list {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .faq-item {
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            overflow: hidden;
+            background-color: #ffffff;
+        }
+
+        .faq-q {
+            width: 100%;
+            text-align: left;
+            padding: 18px 20px;
+            background-color: #ffffff;
+            border: none;
+            font-size: 16px;
+            font-weight: 700;
+            color: #0f172a;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-q::after {
+            content: '+';
+            font-size: 20px;
+            color: var(--primary-orange);
+            font-weight: 700;
+        }
+
+        .faq-item.open .faq-q::after { content: '−'; }
+
+        .faq-a {
+            display: none;
+            padding: 0 20px 18px;
+            font-size: 14px;
+            color: #475569;
+            border-top: 1px solid #f1f5f9;
+            padding-top: 14px;
+        }
+
+        .faq-item.open .faq-a { display: block; }
+
+        /* 하단 CTA 배너 */
+        .cta-box {
+            background-color: var(--primary-blue);
+            color: #ffffff;
+            border-radius: 16px;
+            padding: 36px 24px;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .cta-box h3 {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .cta-box p {
+            font-size: 15px;
+            color: #dbeafe;
+            margin-bottom: 22px;
+        }
+
+        /* 푸터 */
+        footer {
+            background-color: #1e293b;
+            color: #94a3b8;
+            padding: 40px 20px;
+            text-align: center;
+            font-size: 14px;
+            border-top: 1px solid #334155;
+        }
+        footer p { margin-bottom: 8px; }
+        footer .footer-tel { font-size: 18px; color: #ffffff; font-weight: 700; }
+
+        /* 반응형 */
+        @media (max-width: 900px) {
+            .sub-hero-inner { flex-direction: column-reverse; text-align: center; }
+            .hero-btns { justify-content: center; }
+            .repair-grid { grid-template-columns: repeat(2, 1fr); }
+            .process-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .header-container { flex-direction: column; gap: 12px; }
+            nav { gap: 15px; flex-wrap: wrap; justify-content: center; }
+            .hero-text h1 { font-size: 28px; }
+        }
+
+        @media (max-width: 540px) {
+            .repair-grid, .process-grid { grid-template-columns: 1fr; }
+            .hero-img { width: 100%; max-width: 300px; height: 200px; }
+            .btn { width: 100%; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <a href="index.html" class="logo">원더<span>시스템</span></a>
+            <nav>
+                <a href="index.html#repair">수리 서비스</a>
+                <a href="index.html#rental" class="active">기기 대여·렌탈</a>
+                <a href="#consult">무료 상담문의</a>
+            </nav>
+            <a href="tel:055-755-7001" class="contact-btn">📞 055-755-7001</a>
+        </div>
+    </header>
+
+    <!-- 서브 히어로 -->
+    <section class="sub-hero">
+        <div class="sub-hero-inner">
+            <div class="hero-text">
+                <span class="badge">사무실 · 관공서 · 학원 · 현장사무실 맞춤 렌탈</span>
+                <h1><span>프린터 · 복사기 렌탈</span>, 소모품부터<br>정기 관리까지 한 번에 해결하세요</h1>
+                <p>A3 고속 컬러·흑백 디지털 복합기부터 경제적인 대용량 무한잉크 복합기까지!<br>초기 구매 비용 부담 없이 월 렌탈료만으로 토너·잉크 공급, 정기 점검, 신속한 출장 A/S를 지원합니다.</p>
+                <div class="hero-btns">
+                    <a href="tel:055-755-7001" class="btn btn-secondary">📞 렌탈 문의 (055-755-7001)</a>
+                    <a href="index.html" class="btn btn-outline">← 메인으로 돌아가기</a>
+                </div>
+            </div>
+            <div class="hero-img">
+                <img src="img/s10.png" alt="프린터 및 복사기 렌탈">
+            </div>
+        </div>
+    </section>
+
+    <!-- 주요 렌탈 서비스 안내 -->
+    <section class="container">
+        <div class="section-title-box">
+            <h2 class="section-title">프린터 · 복사기 렌탈 서비스 안내</h2>
+            <p class="section-subtitle">월 출력량과 업무 환경에 맞춰 가장 경제적인 기종과 관리 플랜을 제안합니다.</p>
+        </div>
+
+        <div class="repair-grid">
+            <div class="repair-card">
+                <div class="repair-icon">🖨️</div>
+                <h3>A3 고속 디지털 복합기 렌탈</h3>
+                <p>기업·관공서·학원의 대량 문서 출력과 양면 복사·스캔 업무에 최적화된 최신 A3 컬러·흑백 고속 복합기를 공급합니다.</p>
+            </div>
+
+            <div class="repair-card">
+                <div class="repair-icon">💧</div>
+                <h3>경제적인 비즈니스 잉크젯 렌탈</h3>
+                <p>출력량이 많은 사무실·매장을 위해 유지비가 합리적이고 컬러 발색이 뛰어난 A4·A3 대용량 비즈니스 잉크젯 복합기를 지원합니다.</p>
+            </div>
+
+            <div class="repair-card">
+                <div class="repair-icon">🎨</div>
+                <h3>토너 · 잉크 · 소모품 정기 공급</h3>
+                <p>렌탈 기간 동안 토너·잉크 카트리지, 드럼, 유지보수 박스 등 필수 소모품을 부족함 없이 안정적으로 관리·보충해 드립니다.</p>
+            </div>
+
+            <div class="repair-card">
+                <div class="repair-icon">🏗️</div>
+                <h3>현장사무실 · 모델하우스 단기 대여</h3>
+                <p>건설 현장사무실, 분양 모델하우스, 세미나·행사장 등 단기 프로젝트 일정에 맞춰 신속하게 배송·설치하고 회수합니다.</p>
+            </div>
+
+            <div class="repair-card">
+                <div class="repair-icon">🌐</div>
+                <h3>네트워크 인쇄 · 스캔 · 팩스 세팅</h3>
+                <p>사무실 전 직원 PC 드라이버 설치, 공유 폴더 스캔(SMB/FTP) 자동 저장, 팩스 송수신 연결까지 현장에서 완벽히 세팅합니다.</p>
+            </div>
+
+            <div class="repair-card">
+                <div class="repair-icon">⚡</div>
+                <h3>정기 방문 점검 · 신속한 출장 A/S</h3>
+                <p>자체 전문 엔지니어가 주기적으로 방문해 급지 롤러와 출력 상태를 사전 점검하며, 장애 접수 시 진주·경남 지역 신속 출동합니다.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 진행 절차 -->
+    <section class="process-section">
+        <div class="container">
+            <div class="section-title-box">
+                <h2 class="section-title">렌탈 진행 절차</h2>
+                <p class="section-subtitle">월 평균 사용량만 알려주시면 기종 추천부터 설치·관리까지 깔끔하게 진행합니다.</p>
+            </div>
+
+            <div class="process-grid">
+                <div class="step-box">
+                    <div class="step-num">1</div>
+                    <h4>출력량 · 용도 상담</h4>
+                    <p>월 평균 인쇄 매수, 컬러·흑백 비중, 용지 크기(A4/A3)와 사용 기간을 확인해 최적 기종을 추천합니다.</p>
+                </div>
+                <div class="step-box">
+                    <div class="step-num">2</div>
+                    <h4>맞춤 견적 · 계약 진행</h4>
+                    <p>기본 제공 매수와 소모품·유지보수 조건이 명확히 포함된 투명한 월 렌탈 견적서를 안내합니다.</p>
+                </div>
+                <div class="step-box">
+                    <div class="step-num">3</div>
+                    <h4>현장 배송 · 네트워크 설치</h4>
+                    <p>약속된 일정에 맞춰 직접 배송하고 사내 PC 인쇄·스캔·팩스 연동까지 바로 쓰실 수 있게 세팅합니다.</p>
+                </div>
+                <div class="step-box">
+                    <div class="step-num">4</div>
+                    <h4>소모품 관리 · 정기 A/S</h4>
+                    <p>이용 기간 동안 소모품 공급과 정기 점검을 지원하며, 만기 시 연장·기종 변경 또는 회수를 진행합니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 자주 묻는 질문 -->
+    <section class="container">
+        <div class="section-title-box">
+            <h2 class="section-title">자주 묻는 질문</h2>
+        </div>
+
+        <div class="faq-list">
+            <div class="faq-item">
+                <button class="faq-q">렌탈 기간 중 토너나 잉크가 떨어지면 별도 비용을 내야 하나요?</button>
+                <div class="faq-a">계약 조건(기본 매수 내)에 따라 토너·잉크 및 주요 소모품이 무상으로 지원되므로 추가 유지비 걱정 없이 편리하게 사용하실 수 있습니다. 업무 중단이 없도록 예비 소모품도 미리 챙겨드립니다.</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-q">건설 현장사무실이나 단기 행사처럼 몇 개월만 짧게 빌릴 수도 있나요?</button>
+                <div class="faq-a">네, 가능합니다. 1년~3년 정기 약정뿐만 아니라 건설 현장사무실, 분양 홍보관, 학원 특강, 단기 행사 등 수개월 단위의 단기 렌탈도 현장 상황에 맞춰 유연하게 지원합니다.</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-q">사용하다가 용지 걸림이나 고장이 나면 얼마나 빨리 처리되나요?</button>
+                <div class="faq-a">원더시스템은 자체 복합기 전문 수리 엔지니어를 보유하고 있어 접수 즉시 원격 점검 또는 현장 출장 방문으로 신속히 복구하며, 수리가 길어질 경우 대체 장비를 즉시 지원합니다.</div>
+            </div>
+        </div>
+
+        <div class="cta-box">
+            <h3>우리 사무실 출력량에 딱 맞는 복사기·프린터 렌탈 견적이 궁금하신가요?</h3>
+            <p>월 사용량과 필요한 기능만 알려주시면 가장 경제적인 기종과 맞춤 견적을 안내해 드립니다.</p>
+            <a href="tel:055-755-7001" class="btn btn-secondary">📞 055-755-7001 바로 전화하기</a>
+        </div>
+    </section>
+
+    <!-- 푸터 -->
+    <footer id="consult">
+        <p class="footer-tel">상담 및 출장 접수: 055-755-7001 / 8660</p>
+        <p>원더시스템 | 대표자: 홍*영 | 사업자등록번호: 613-03-43577</p>
+        <p>주소: 경상남도 진주시 동부로169번길 12 윙스타워 A213호 | 이메일: ghost30@naver.com</p>
+        <p style="margin-top: 15px; font-size: 12px; color: #64748b;">© 원더시스템 (WONDER SYSTEM). All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.faq-q').forEach(btn => {
+            btn.addEventListener('click', () => {
+                btn.parentElement.classList.toggle('open');
+            });
+        });
+    </script>
+</body>
+</html>

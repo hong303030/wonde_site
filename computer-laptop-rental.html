@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>컴퓨터 · 노트북 렌탈 - 원더시스템</title>
+    <style>
+        :root {
+            --primary-blue: #1e40af;
+            --primary-orange: #ea580c;
+            --dark-gray: #1e293b;
+            --light-bg: #ffffff;
+            --soft-bg: #f8fafc;
+            --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--dark-gray);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* 헤더 */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: #ffffff;
+            border-bottom: 1px solid #f1f5f9;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary-blue);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span { color: var(--primary-orange); }
+
+        nav { display: flex; gap: 25px; }
+        nav a {
+            text-decoration: none;
+            color: #475569;
+            font-weight: 600;
+            font-size: 15px;
+            transition: color 0.2s;
+        }
+        nav a:hover, nav a.active { color: var(--primary-blue); }
+
+        .contact-btn {
+            background-color: var(--primary-blue);
+            color: #ffffff;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 14px;
+            transition: background-color 0.2s;
+        }
+        .contact-btn:hover { background-color: #1d4ed8; }
+
+        /* 서브 히어로 */
+        .sub-hero {
+            background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+            padding: 50px 20px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .sub-hero-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .hero-text { flex: 1; }
+        .badge {
+            display: inline-block;
+            background-color: #fff7ed;
+            color: var(--primary-orange);
+            font-size: 13px;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 20px;
+            margin-bottom: 14px;
+        }
+
+        .hero-text h1 {
+            font-size: 36px;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 14px;
+            word-break: keep-all;
+        }
+
+        .hero-text h1 span { color: var(--primary-blue); }
+
+        .hero-text p {
+            font-size: 16px;
+            color: #64748b;
+            margin-bottom: 26px;
+            word-break: keep-all;
+        }
+
+        .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+        .btn {
+            padding: 13px 26px;
+            border-radius: 8px;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 15px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: inline-block;
+        }
+        .btn-primary { background-color: var(--primary-blue); color: #ffffff; }
+        .btn-secondary { background-color: var(--primary-orange); color: #ffffff; }
+        .btn-outline {
+            background-color: #ffffff;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+        }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
+
+        .hero-img {
+            width: 320px;
+            height: 240px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #ffffff;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+            padding: 20px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .hero-img img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        /* 공통 컨테이너 */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .section-title-box {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+
+        .section-title {
+            font-size: 26px;
+            font-weight: 800;
+            color: #0f172a;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 45px;
+            height: 3px;
+            background-color: var(--primary-orange);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            font-size: 15px;
+            color: #64748b;
+            margin-top: 8px;
+        }
+
+        /* 주요 렌탈 항목 그리드 */
+        .repair-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .repair-card {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 24px;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .repair-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary-orange);
+        }
+
+        .repair-icon {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .repair-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+
+        .repair-card p {
+            font-size: 14px;
+            color: #64748b;
+            word-break: keep-all;
+        }
+
+        /* 진행 절차 */
+        .process-section {
+            background-color: var(--soft-bg);
+            border-top: 1px solid #f1f5f9;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .step-box {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 24px 20px;
+            text-align: center;
+        }
+
+        .step-num {
+            display: inline-block;
+            width: 36px;
+            height: 36px;
+            line-height: 36px;
+            background-color: var(--primary-orange);
+            color: #ffffff;
+            font-weight: 800;
+            border-radius: 50%;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .step-box h4 {
+            font-size: 17px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+
+        .step-box p {
+            font-size: 13px;
+            color: #64748b;
+            word-break: keep-all;
+        }
+
+        /* FAQ 아코디언 */
+        .faq-list {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .faq-item {
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            overflow: hidden;
+            background-color: #ffffff;
+        }
+
+        .faq-q {
+            width: 100%;
+            text-align: left;
+            padding: 18px 20px;
+            background-color: #ffffff;
+            border: none;
+            font-size: 16px;
+            font-weight: 700;
+            color: #0f172a;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-q::after {
+            content: '+';
+            font-size: 20px;
+            color: var(--primary-orange);
+            font-weight: 700;
+        }
+
+        .faq-item.open .faq-q::after { content: '−'; }
+
+        .faq-a {
+            display: none;
+            padding: 0 20px 18px;
+            font-size: 14px;
+            color: #475569;
+            border-top: 1px solid #f1f5f9;
+            padding-top: 14px;
+        }
+
+        .faq-item.open .faq-a { display: block; }
+
+        /* 하단 CTA 배너 */
+        .cta-box {
+            background-color: var(--primary-blue);
+            color: #ffffff;
+            border-radius: 16px;
+            padding: 36px 24px;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .cta-box h3 {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .cta-box p {
+            font-size: 15px;
+            color: #dbeafe;
+            margin-bottom: 22px;
+        }
+
+        /* 푸터 */
+        footer {
+            background-color: #1e293b;
+            color: #94a3b8;
+            padding: 40px 20px;
+            text-align: center;
+            font-size: 14px;
+            border-top: 1px solid #334155;
+        }
+        footer p { margin-bottom: 8px; }
+        footer .footer-tel { font-size: 18px; color: #ffffff; font-weight: 700; }
+
+        /* 반응형 */
+        @media (max-width: 900px) {
+            .sub-hero-inner { flex-direction: column-reverse; text-align: center; }
+            .hero-btns { justify-content: center; }
+            .repair-grid { grid-template-columns: repeat(2, 1fr); }
+            .process-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .header-container { flex-direction: column; gap: 12px; }
+            nav { gap: 15px; flex-wrap: wrap; justify-content: center; }
+            .hero-text h1 { font-size: 28px; }
+        }
+
+        @media (max-width: 540px) {
+            .repair-grid, .process-grid { grid-template-columns: 1fr; }
+            .hero-img { width: 100%; max-width: 300px; height: 200px; }
+            .btn { width: 100%; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <a href="index.html" class="logo">원더<span>시스템</span></a>
+            <nav>
+                <a href="index.html#repair">수리 서비스</a>
+                <a href="index.html#rental" class="active">기기 대여·렌탈</a>
+                <a href="#consult">무료 상담문의</a>
+            </nav>
+            <a href="tel:055-755-7001" class="contact-btn">📞 055-755-7001</a>
+        </div>
+    </header>
+
+    <!-- 서브 히어로 -->
+    <section class="sub-hero">
+        <div class="sub-hero-inner">
+            <div class="hero-text">
+                <span class="badge">단기 행사 · 기업 장기 · 교육장 PC 대여</span>
+                <h1><span>컴퓨터 · 노트북 렌탈</span>, 필요한 기간만큼<br>합리적인 비용으로 대여해 드립니다</h1>
+                <p>최신 사무용·고성능 데스크톱 및 노트북 대량 보유! 단기 박람회·시험·교육장부터<br>기업·관공서 장기 렌탈까지 맞춤 사양 세팅, 배송·설치, 신속한 유지보수를 지원합니다.</p>
+                <div class="hero-btns">
+                    <a href="tel:055-755-7001" class="btn btn-secondary">📞 렌탈 문의 (055-755-7001)</a>
+                    <a href="index.html" class="btn btn-outline">← 메인으로 돌아가기</a>
+                </div>
+            </div>
+            <div class="hero-img">
+                <img src="img/s9.png" alt="컴퓨터 및 노트북 렌탈">
+            </div>
+        </div>
+    </section>
+
+    <!-- 주요 렌탈 서비스 안내 -->
+    <section class="container">
+        <div class="section-title-box">
+            <h2 class="section-title">컴퓨터 · 노트북 렌탈 서비스 안내</h2>
+            <p class="section-subtitle">초기 구매 비용 부담 없이 용도와 일정에 딱 맞는 최적의 장비를 공급합니다.</p>
+        </div>
+
+        <div class="repair-grid">
+            <div class="repair-card">
+                <div class="repair-icon">🏢</div>
+                <h3>기업 · 사무실 장기 렌탈</h3>
+                <p>초기 목돈 부담 없이 사무용 데스크톱·모니터 세트를 월 단위로 이용하며, 계약 기간 내 무상 A/S와 정기 관리를 지원합니다.</p>
+            </div>
+
+            <div class="repair-card">
+                <div class="repair-icon">🎪</div>
+                <h3>단기 행사 · 교육장 · 시험장 대여</h3>
+                <p>박람회, 세미나, 자격증 시험, 단기 프로젝트 등 1일~수개월 단기 일정에 맞춰 다량의 노트북과 PC를 신속하게 공급합니다.</p>
+            </div>
+
+            <div class="repair-card">
+                <div class="repair-icon">💻</div>
+                <h3>맞춤 사양 · 프로그램 사전 세팅</h3>
+                <p>문서 작업용부터 그래픽·CAD·개발용 고사양 PC까지 용도에 맞게 구성하며, 필요한 OS와 업무 프로그램을 미리 설치해 출고합니다.</p>
+            </div>
+
+            <div class="repair-card">
+                <div class="repair-icon">🚚</div>
+                <h3>직접 배송 · 현장 설치 및 회수</h3>
+                <p>진주 및 경남 지역 현장 직접 배송, 책상별 케이블 정리·네트워크 연결 세팅부터 행사 종료 후 철수·회수까지 원스톱으로 진행합니다.</p>
+            </div>
+
+            <div class="repair-card">
+                <div class="repair-icon">🔒</div>
+                <h3>망분리 워크스테이션 · 보안 세팅</h3>
+                <p>공공기관·기업 보안 규정에 맞춘 내·외부망 분리 듀얼 PC 및 KVM 스위치 구성, 반납 시 저장장치 데이터 완전 초기화를 보장합니다.</p>
+            </div>
+
+            <div class="repair-card">
+                <div class="repair-icon">⚡</div>
+                <h3>장애 시 즉시 교체 · 예비 장비 지원</h3>
+                <p>렌탈 사용 중 기기 고장이나 오류가 발생하면 지체 없이 예비 장비로 1:1 즉시 교체해 드려 업무 공백을 최소화합니다.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 진행 절차 -->
+    <section class="process-section">
+        <div class="container">
+            <div class="section-title-box">
+                <h2 class="section-title">렌탈 진행 절차</h2>
+                <p class="section-subtitle">필요한 대수와 기간만 알려주시면 출고부터 회수까지 깔끔하게 처리합니다.</p>
+            </div>
+
+            <div class="process-grid">
+                <div class="step-box">
+                    <div class="step-num">1</div>
+                    <h4>사양 · 수량 · 기간 상담</h4>
+                    <p>필요한 PC·노트북 사양, 대수, 사용 기간 및 설치 장소를 알려주시면 맞춤 견적을 안내합니다.</p>
+                </div>
+                <div class="step-box">
+                    <div class="step-num">2</div>
+                    <h4>계약 · 사전 프로그램 세팅</h4>
+                    <p>견적 확정 후 OS, 오피스, 전용 소프트웨어 설치 및 하드웨어 부하 테스트를 완료합니다.</p>
+                </div>
+                <div class="step-box">
+                    <div class="step-num">3</div>
+                    <h4>현장 배송 · 네트워크 설치</h4>
+                    <p>약속된 일정에 맞춰 현장에 직접 배송하고 전원·모니터·인터넷 연결까지 깔끔하게 세팅합니다.</p>
+                </div>
+                <div class="step-box">
+                    <div class="step-num">4</div>
+                    <h4>사용 중 관리 · 만기 회수</h4>
+                    <p>이용 기간 동안 신속한 기술 지원을 제공하며, 기간 종료 시 연장 또는 깔끔한 회수를 진행합니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 자주 묻는 질문 -->
+    <section class="container">
+        <div class="section-title-box">
+            <h2 class="section-title">자주 묻는 질문</h2>
+        </div>
+
+        <div class="faq-list">
+            <div class="faq-item">
+                <button class="faq-q">최소 며칠부터 대여가 가능하고, 1~2대 소량도 렌탈할 수 있나요?</button>
+                <div class="faq-a">네, 1일 단기 행사부터 1개월·1년 이상 장기 계약까지 모두 가능하며, 1~2대 소량 대여부터 수십 대 이상의 대량 납품까지 유연하게 지원합니다.</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-q">행사장이나 교육장에 여러 대를 빌릴 경우 설치와 인터넷 연결도 해주시나요?</button>
+                <div class="faq-a">네, 요청 시 현장에 직접 방문하여 책상 배치에 따른 전원·랜선 배선, 공유기·허브 연결 및 정상 작동 테스트까지 모두 세팅해 드립니다.</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-q">렌탈 기간 중 컴퓨터가 고장 나면 어떻게 처리되나요?</button>
+                <div class="faq-a">원더시스템은 자체 전문 수리 엔지니어를 보유하고 있어, 단순 소프트웨어 문제는 원격·현장 조치해 드리며 하드웨어 이상 시 예비 장비로 즉시 교체해 드립니다.</div>
+            </div>
+        </div>
+
+        <div class="cta-box">
+            <h3>컴퓨터·노트북 단기·장기 렌탈 견적이 궁금하신가요?</h3>
+            <p>필요한 대수와 기간만 알려주시면 가장 합리적인 맞춤 견적서를 빠르게 안내해 드립니다.</p>
+            <a href="tel:055-755-7001" class="btn btn-secondary">📞 055-755-7001 바로 전화하기</a>
+        </div>
+    </section>
+
+    <!-- 푸터 -->
+    <footer id="consult">
+        <p class="footer-tel">상담 및 출장 접수: 055-755-7001 / 8660</p>
+        <p>원더시스템 | 대표자: 홍*영 | 사업자등록번호: 613-03-43577</p>
+        <p>주소: 경상남도 진주시 동부로169번길 12 윙스타워 A213호 | 이메일: ghost30@naver.com</p>
+        <p style="margin-top: 15px; font-size: 12px; color: #64748b;">© 원더시스템 (WONDER SYSTEM). All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.faq-q').forEach(btn => {
+            btn.addEventListener('click', () => {
+                btn.parentElement.classList.toggle('open');
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>기기제어 · 자동화 - 원더시스템</title>
+    <style>
+        :root {
+            --primary-blue: #1e40af;
+            --primary-orange: #ea580c;
+            --dark-gray: #1e293b;
+            --light-bg: #ffffff;
+            --soft-bg: #f8fafc;
+            --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--dark-gray);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* 헤더 */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: #ffffff;
+            border-bottom: 1px solid #f1f5f9;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary-blue);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span { color: var(--primary-orange); }
+
+        nav { display: flex; gap: 25px; }
+        nav a {
+            text-decoration: none;
+            color: #475569;
+            font-weight: 600;
+            font-size: 15px;
+            transition: color 0.2s;
+        }
+        nav a:hover, nav a.active { color: var(--primary-blue); }
+
+        .contact-btn {
+            background-color: var(--primary-blue);
+            color: #ffffff;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 14px;
+            transition: background-color 0.2s;
+        }
+        .contact-btn:hover { background-color: #1d4ed8; }
+
+        /* 서브 히어로 */
+        .sub-hero {
+            background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+            padding: 50px 20px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .sub-hero-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .hero-text { flex: 1; }
+        .badge {
+            display: inline-block;
+            background-color: #eff6ff;
+            color: var(--primary-blue);
+            font-size: 13px;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 20px;
+            margin-bottom: 14px;
+        }
+
+        .hero-text h1 {
+            font-size: 36px;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 14px;
+            word-break: keep-all;
+        }
+
+        .hero-text h1 span { color: var(--primary-blue); }
+
+        .hero-text p {
+            font-size: 16px;
+            color: #64748b;
+            margin-bottom: 26px;
+            word-break: keep-all;
+        }
+
+        .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+        .btn {
+            padding: 13px 26px;
+            border-radius: 8px;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 15px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: inline-block;
+        }
+        .btn-primary { background-color: var(--primary-blue); color: #ffffff; }
+        .btn-secondary { background-color: var(--primary-orange); color: #ffffff; }
+        .btn-outline {
+            background-color: #ffffff;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+        }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
+
+        .hero-img {
+            width: 300px;
+            height: 240px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #ffffff;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+            padding: 20px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .hero-img img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        /* 공통 컨테이너 */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .section-title-box {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+
+        .section-title {
+            font-size: 26px;
+            font-weight: 800;
+            color: #0f172a;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 45px;
+            height: 3px;
+            background-color: var(--primary-blue);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            font-size: 15px;
+            color: #64748b;
+            margin-top: 8px;
+        }
+
+        /* 주요 서비스 항목 그리드 */
+        .repair-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .repair-card {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 24px;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .repair-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary-blue);
+        }
+
+        .repair-icon {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .repair-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+
+        .repair-card p {
+            font-size: 14px;
+            color: #64748b;
+            word-break: keep-all;
+        }
+
+        /* 진행 절차 */
+        .process-section {
+            background-color: var(--soft-bg);
+            border-top: 1px solid #f1f5f9;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .step-box {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 24px 20px;
+            text-align: center;
+        }
+
+        .step-num {
+            display: inline-block;
+            width: 36px;
+            height: 36px;
+            line-height: 36px;
+            background-color: var(--primary-blue);
+            color: #ffffff;
+            font-weight: 800;
+            border-radius: 50%;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .step-box h4 {
+            font-size: 17px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+
+        .step-box p {
+            font-size: 13px;
+            color: #64748b;
+            word-break: keep-all;
+        }
+
+        /* FAQ 아코디언 */
+        .faq-list {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .faq-item {
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            overflow: hidden;
+            background-color: #ffffff;
+        }
+
+        .faq-q {
+            width: 100%;
+            text-align: left;
+            padding: 18px 20px;
+            background-color: #ffffff;
+            border: none;
+            font-size: 16px;
+            font-weight: 700;
+            color: #0f172a;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-q::after {
+            content: '+';
+            font-size: 20px;
+            color: var(--primary-blue);
+            font-weight: 700;
+        }
+
+        .faq-item.open .faq-q::after { content: '−'; }
+
+        .faq-a {
+            display: none;
+            padding: 0 20px 18px;
+            font-size: 14px;
+            color: #475569;
+            border-top: 1px solid #f1f5f9;
+            padding-top: 14px;
+        }
+
+        .faq-item.open .faq-a { display: block; }
+
+        /* 하단 CTA 배너 */
+        .cta-box {
+            background-color: var(--primary-blue);
+            color: #ffffff;
+            border-radius: 16px;
+            padding: 36px 24px;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .cta-box h3 {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .cta-box p {
+            font-size: 15px;
+            color: #dbeafe;
+            margin-bottom: 22px;
+        }
+
+        /* 푸터 */
+        footer {
+            background-color: #1e293b;
+            color: #94a3b8;
+            padding: 40px 20px;
+            text-align: center;
+            font-size: 14px;
+            border-top: 1px solid #334155;
+        }
+        footer p { margin-bottom: 8px; }
+        footer .footer-tel { font-size: 18px; color: #ffffff; font-weight: 700; }
+
+        /* 반응형 */
+        @media (max-width: 900px) {
+            .sub-hero-inner { flex-direction: column-reverse; text-align: center; }
+            .hero-btns { justify-content: center; }
+            .repair-grid { grid-template-columns: repeat(2, 1fr); }
+            .process-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .header-container { flex-direction: column; gap: 12px; }
+            nav { gap: 15px; flex-wrap: wrap; justify-content: center; }
+            .hero-text h1 { font-size: 28px; }
+        }
+
+        @media (max-width: 540px) {
+            .repair-grid, .process-grid { grid-template-columns: 1fr; }
+            .hero-img { width: 100%; max-width: 280px; height: 200px; }
+            .btn { width: 100%; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <a href="index.html" class="logo">원더<span>시스템</span></a>
+            <nav>
+                <a href="index.html#repair" class="active">수리 서비스</a>
+                <a href="index.html#rental">기기 대여·렌탈</a>
+                <a href="#consult">무료 상담문의</a>
+            </nav>
+            <a href="tel:055-755-7001" class="contact-btn">📞 055-755-7001</a>
+        </div>
+    </header>
+
+    <!-- 서브 히어로 -->
+    <section class="sub-hero">
+        <div class="sub-hero-inner">
+            <div class="hero-text">
+                <span class="badge">PLC · HMI · RS485 · 자동화 제어</span>
+                <h1><span>기기제어 · 자동화</span>, 현장 맞춤형<br>안정적인 제어 시스템을 구축합니다</h1>
+                <p>산업용 제어반 점검 및 수리부터 PLC 프로그래밍, HMI 터치 작화, RS485 시리얼 통신 연동,<br>센서 기반 환경 모니터링 대시보드 구축까지 원더시스템이 정밀하게 지원합니다.</p>
+                <div class="hero-btns">
+                    <a href="tel:055-755-7001" class="btn btn-secondary">📞 전화 상담 (055-755-7001)</a>
+                    <a href="index.html" class="btn btn-outline">← 메인으로 돌아가기</a>
+                </div>
+            </div>
+            <div class="hero-img">
+                <img src="img/s6.png" alt="기기제어 및 자동화">
+            </div>
+        </div>
+    </section>
+
+    <!-- 주요 서비스 항목 -->
+    <section class="container">
+        <div class="section-title-box">
+            <h2 class="section-title">주요 기기제어 · 자동화 항목</h2>
+            <p class="section-subtitle">설비 특성과 현장 환경에 맞춘 정밀 제어와 신속한 장애 복구를 제공합니다.</p>
+        </div>
+
+        <div class="repair-grid">
+            <div class="repair-card">
+                <div class="repair-icon">⚙️</div>
+                <h3>PLC 제어 · 로직 수정</h3>
+                <p>산업용 PLC 장비 점검, 시퀀스 회로 분석, 공정 변경에 따른 래더(Ladder) 프로그램 수정 및 오류 해결을 지원합니다.</p>
+            </div>
+
+            <div class="repair-card">
+                <div class="repair-icon">📱</div>
+                <h3>HMI 화면 작화 · PC 모니터링</h3>
+                <p>현장 작업자가 직관적으로 조작할 수 있는 HMI 터치스크린 작화 및 PC용 실시간 데이터 대시보드·자동 리포트 시스템을 구축합니다.</p>
+            </div>
+
+            <div class="repair-card">
+                <div class="repair-icon">🔗</div>
+                <h3>RS485 · 시리얼 통신 연동</h3>
+                <p>각종 계측기, 센서, 인버터, 컨트롤러 간의 RS485 / RS232 / Modbus 통신 인터페이스 연결 및 데이터 수집 환경을 구성합니다.</p>
+            </div>
+
+            <div class="repair-card">
+                <div class="repair-icon">🌱</div>
+                <h3>환경 · 수질 자동 모니터링 제어</h3>
+                <p>온도, 습도, 수질, 조명, 펌프 등 농업·수산·양식·시설 현장의 센서 데이터 실시간 계측 및 자동 제어 시스템을 맞춤 제작합니다.</p>
+            </div>
+
+            <div class="repair-card">
+                <div class="repair-icon">🔌</div>
+                <h3>제어반 점검 · 부품 교체</h3>
+                <p>전원 공급 장치(SMPS), 릴레이, 차단기, 단자대 등 노후된 제어반 내부 부품 점검 및 배선 정비로 설비 오작동을 예방합니다.</p>
+            </div>
+
+            <div class="repair-card">
+                <div class="repair-icon">🛠️</div>
+                <h3>현장 긴급 트러블슈팅</h3>
+                <p>설비 가동 중 발생한 통신 끊김, 센서 오검출, 제어 PC 오류 등 현장 장애 원인을 정밀 진단하여 빠르게 복구합니다.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 진행 절차 -->
+    <section class="process-section">
+        <div class="container">
+            <div class="section-title-box">
+                <h2 class="section-title">구축 및 점검 절차</h2>
+                <p class="section-subtitle">현장 요구사항 분석부터 시운전 검증까지 꼼꼼하게 진행합니다.</p>
+            </div>
+
+            <div class="process-grid">
+                <div class="step-box">
+                    <div class="step-num">1</div>
+                    <h4>현장 미팅 · 요구사항 분석</h4>
+                    <p>제어 대상 장비, 통신 방식, 필요한 모니터링 항목과 장애 증상을 정확히 파악합니다.</p>
+                </div>
+                <div class="step-box">
+                    <div class="step-num">2</div>
+                    <h4>시스템 설계 · 견적 제안</h4>
+                    <p>현장 환경에 가장 안정적이고 효율적인 하드웨어·소프트웨어 구성안과 견적을 안내합니다.</p>
+                </div>
+                <div class="step-box">
+                    <div class="step-num">3</div>
+                    <h4>제작 · 프로그램 연동</h4>
+                    <p>제어반 배선, PLC/통신 세팅, HMI 및 PC 모니터링 프로그램 개발을 진행합니다.</p>
+                </div>
+                <div class="step-box">
+                    <div class="step-num">4</div>
+                    <h4>시운전 · 유지보수</h4>
+                    <p>현장 실전 테스트로 안정성을 검증한 뒤 운용 방법을 안내하고 지속적인 기술 지원을 제공합니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 자주 묻는 질문 -->
+    <section class="container">
+        <div class="section-title-box">
+            <h2 class="section-title">자주 묻는 질문</h2>
+        </div>
+
+        <div class="faq-list">
+            <div class="faq-item">
+                <button class="faq-q">기존에 사용 중인 센서나 제어 장비에 PC 모니터링 화면만 추가할 수 있나요?</button>
+                <div class="faq-a">네, 가능합니다. 기존 장비가 RS485, RS232, 이더넷 등 통신 포트를 지원한다면 프로토콜을 분석하여 PC 대시보드, 데이터 자동 저장(엑셀 출력), 그래프 리포트 기능을 맞춤 연동해 드립니다.</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-q">소규모 설비나 연구·실험용 자동화 제어도 의뢰할 수 있나요?</button>
+                <div class="faq-a">물론입니다. 대규모 공장 설비뿐만 아니라 소규모 작업장, 스마트팜, 수조·양식 환경 제어, 연구실 계측 장비 연동 등 규모와 관계없이 목적에 맞게 합리적으로 구성해 드립니다.</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-q">설비 제어용 PC가 노후되어 교체해야 하는데 기존 프로그램 이전이 가능한가요?</button>
+                <div class="faq-a">네, 기존 제어 PC의 OS 환경, 시리얼 포트(COM) 설정, 드라이버 및 제어 소프트웨어를 안전하게 분석하여 신형 산업용·사무용 PC로 문제없이 이전·세팅해 드립니다.</div>
+            </div>
+        </div>
+
+        <div class="cta-box">
+            <h3>현장 기기제어·자동화 구축이나 점검이 필요하신가요?</h3>
+            <p>전화 주시면 설비 환경에 맞는 최적의 해결 방안과 기술 상담을 친절히 안내해 드립니다.</p>
+            <a href="tel:055-755-7001" class="btn btn-secondary">📞 055-755-7001 바로 전화하기</a>
+        </div>
+    </section>
+
+    <!-- 푸터 -->
+    <footer id="consult">
+        <p class="footer-tel">상담 및 출장 접수: 055-755-7001 / 8660</p>
+        <p>원더시스템 | 대표자: 홍*영 | 사업자등록번호: 613-03-43577</p>
+        <p>주소: 경상남도 진주시 동부로169번길 12 윙스타워 A213호 | 이메일: ghost30@naver.com</p>
+        <p style="margin-top: 15px; font-size: 12px; color: #64748b;">© 원더시스템 (WONDER SYSTEM). All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.faq-q').forEach(btn => {
+            btn.addEventListener('click', () => {
+                btn.parentElement.classList.toggle('open');
+            });
+        });
+    </script>
+</body>
+</html>

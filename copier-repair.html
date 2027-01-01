@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>복사기 · 복합기 수리 - 원더시스템</title>
+    <style>
+        :root {
+            --primary-blue: #1e40af;
+            --primary-orange: #ea580c;
+            --dark-gray: #1e293b;
+            --light-bg: #ffffff;
+            --soft-bg: #f8fafc;
+            --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--dark-gray);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* 헤더 */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: #ffffff;
+            border-bottom: 1px solid #f1f5f9;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary-blue);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span { color: var(--primary-orange); }
+
+        nav { display: flex; gap: 25px; }
+        nav a {
+            text-decoration: none;
+            color: #475569;
+            font-weight: 600;
+            font-size: 15px;
+            transition: color 0.2s;
+        }
+        nav a:hover, nav a.active { color: var(--primary-blue); }
+
+        .contact-btn {
+            background-color: var(--primary-blue);
+            color: #ffffff;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 14px;
+            transition: background-color 0.2s;
+        }
+        .contact-btn:hover { background-color: #1d4ed8; }
+
+        /* 서브 히어로 */
+        .sub-hero {
+            background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+            padding: 50px 20px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .sub-hero-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .hero-text { flex: 1; }
+        .badge {
+            display: inline-block;
+            background-color: #eff6ff;
+            color: var(--primary-blue);
+            font-size: 13px;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 20px;
+            margin-bottom: 14px;
+        }
+
+        .hero-text h1 {
+            font-size: 36px;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 14px;
+            word-break: keep-all;
+        }
+
+        .hero-text h1 span { color: var(--primary-blue); }
+
+        .hero-text p {
+            font-size: 16px;
+            color: #64748b;
+            margin-bottom: 26px;
+            word-break: keep-all;
+        }
+
+        .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+        .btn {
+            padding: 13px 26px;
+            border-radius: 8px;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 15px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: inline-block;
+        }
+        .btn-primary { background-color: var(--primary-blue); color: #ffffff; }
+        .btn-secondary { background-color: var(--primary-orange); color: #ffffff; }
+        .btn-outline {
+            background-color: #ffffff;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+        }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
+
+        .hero-img {
+            width: 300px;
+            height: 240px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #ffffff;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+            padding: 20px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .hero-img img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        /* 공통 컨테이너 */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .section-title-box {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+
+        .section-title {
+            font-size: 26px;
+            font-weight: 800;
+            color: #0f172a;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 45px;
+            height: 3px;
+            background-color: var(--primary-blue);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            font-size: 15px;
+            color: #64748b;
+            margin-top: 8px;
+        }
+
+        /* 주요 수리 항목 그리드 */
+        .repair-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .repair-card {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 24px;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .repair-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary-blue);
+        }
+
+        .repair-icon {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .repair-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+
+        .repair-card p {
+            font-size: 14px;
+            color: #64748b;
+            word-break: keep-all;
+        }
+
+        /* 진행 절차 */
+        .process-section {
+            background-color: var(--soft-bg);
+            border-top: 1px solid #f1f5f9;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .step-box {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 24px 20px;
+            text-align: center;
+        }
+
+        .step-num {
+            display: inline-block;
+            width: 36px;
+            height: 36px;
+            line-height: 36px;
+            background-color: var(--primary-blue);
+            color: #ffffff;
+            font-weight: 800;
+            border-radius: 50%;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .step-box h4 {
+            font-size: 17px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+
+        .step-box p {
+            font-size: 13px;
+            color: #64748b;
+            word-break: keep-all;
+        }
+
+        /* FAQ 아코디언 */
+        .faq-list {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .faq-item {
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            overflow: hidden;
+            background-color: #ffffff;
+        }
+
+        .faq-q {
+            width: 100%;
+            text-align: left;
+            padding: 18px 20px;
+            background-color: #ffffff;
+            border: none;
+            font-size: 16px;
+            font-weight: 700;
+            color: #0f172a;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-q::after {
+            content: '+';
+            font-size: 20px;
+            color: var(--primary-blue);
+            font-weight: 700;
+        }
+
+        .faq-item.open .faq-q::after { content: '−'; }
+
+        .faq-a {
+            display: none;
+            padding: 0 20px 18px;
+            font-size: 14px;
+            color: #475569;
+            border-top: 1px solid #f1f5f9;
+            padding-top: 14px;
+        }
+
+        .faq-item.open .faq-a { display: block; }
+
+        /* 하단 CTA 배너 */
+        .cta-box {
+            background-color: var(--primary-blue);
+            color: #ffffff;
+            border-radius: 16px;
+            padding: 36px 24px;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .cta-box h3 {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .cta-box p {
+            font-size: 15px;
+            color: #dbeafe;
+            margin-bottom: 22px;
+        }
+
+        /* 푸터 */
+        footer {
+            background-color: #1e293b;
+            color: #94a3b8;
+            padding: 40px 20px;
+            text-align: center;
+            font-size: 14px;
+            border-top: 1px solid #334155;
+        }
+        footer p { margin-bottom: 8px; }
+        footer .footer-tel { font-size: 18px; color: #ffffff; font-weight: 700; }
+
+        /* 반응형 */
+        @media (max-width: 900px) {
+            .sub-hero-inner { flex-direction: column-reverse; text-align: center; }
+            .hero-btns { justify-content: center; }
+            .repair-grid { grid-template-columns: repeat(2, 1fr); }
+            .process-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .header-container { flex-direction: column; gap: 12px; }
+            nav { gap: 15px; flex-wrap: wrap; justify-content: center; }
+            .hero-text h1 { font-size: 28px; }
+        }
+
+        @media (max-width: 540px) {
+            .repair-grid, .process-grid { grid-template-columns: 1fr; }
+            .hero-img { width: 100%; max-width: 280px; height: 200px; }
+            .btn { width: 100%; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <a href="index.html" class="logo">원더<span>시스템</span></a>
+            <nav>
+                <a href="index.html#repair" class="active">수리 서비스</a>
+                <a href="index.html#rental">기기 대여·렌탈</a>
+                <a href="#consult">무료 상담문의</a>
+            </nav>
+            <a href="tel:055-755-7001" class="contact-btn">📞 055-755-7001</a>
+        </div>
+    </header>
+
+    <!-- 서브 히어로 -->
+    <section class="sub-hero">
+        <div class="sub-hero-inner">
+            <div class="hero-text">
+                <span class="badge">A3 대형 복사기 · 잉크젯 · 레이저 복합기</span>
+                <h1><span>복사기 · 복합기 수리</span>,<br>업무 공백 없이 신속하게 복구합니다</h1>
+                <p>엡손·캐논·교세라·삼성·신도리코·제록스 등 사무용 대형 복합기 및 고속 프린터 전문!<br>용지 걸림, 출력 불량, 에러 코드 진단부터 네트워크 인쇄·스캔 세팅까지 현장 출장으로 해결합니다.</p>
+                <div class="hero-btns">
+                    <a href="tel:055-755-7001" class="btn btn-secondary">📞 전화 상담 (055-755-7001)</a>
+                    <a href="index.html" class="btn btn-outline">← 메인으로 돌아가기</a>
+                </div>
+            </div>
+            <div class="hero-img">
+                <img src="img/s7.png" alt="복사기 및 복합기 수리">
+            </div>
+        </div>
+    </section>
+
+    <!-- 주요 수리 항목 -->
+    <section class="container">
+        <div class="section-title-box">
+            <h2 class="section-title">주요 복사기 · 복합기 수리 항목</h2>
+            <p class="section-subtitle">사무실 핵심 업무 장비인 복사기·복합기의 고장 원인을 정확히 파악하여 빠르게 조치합니다.</p>
+        </div>
+
+        <div class="repair-grid">
+            <div class="repair-card">
+                <div class="repair-icon">📄</div>
+                <h3>용지 걸림(JAM) · 급지 불량</h3>
+                <p>마모된 급지 롤러 교체, 용지 경로 센서 점검, 여러 장이 한꺼번에 빨려 들어가는 다중 급지 및 용지 걸림 오류를 해결합니다.</p>
+            </div>
+
+            <div class="repair-card">
+                <div class="repair-icon">🖨️</div>
+                <h3>인쇄 품질 불량 · 줄감 · 번짐</h3>
+                <p>출력물 검은 줄, 흐림, 토너 번짐 현상에 대해 드럼 유닛·정착기(퓨저)·전사벨트 교체 및 잉크젯 프린트 헤드 클리닝을 진행합니다.</p>
+            </div>
+
+            <div class="repair-card">
+                <div class="repair-icon">🎨</div>
+                <h3>토너 · 잉크 · 소모품 정비</h3>
+                <p>정품·호환 토너 카트리지, 대용량 무한잉크 공급기(잉크팩) 라인 점검, 폐토너통 및 유지보수 박스 오류를 신속히 처리합니다.</p>
+            </div>
+
+            <div class="repair-card">
+                <div class="repair-icon">🌐</div>
+                <h3>네트워크 인쇄 · 폴더 스캔 연결</h3>
+                <p>사무실 전 직원 PC 드라이버 설치, 고정 IP 할당, 스캔 파일 자동 저장(SMB/FTP) 및 팩스 송수신 연동 세팅을 지원합니다.</p>
+            </div>
+
+            <div class="repair-card">
+                <div class="repair-icon">⚠️</div>
+                <h3>에러 코드 · 메인보드 · 전원 수리</h3>
+                <p>액정에 표시되는 각종 서비스 에러 코드 분석, 메인보드·전원 보드 불량 및 자동원고이송장치(ADF) 고장을 정밀 수리합니다.</p>
+            </div>
+
+            <div class="repair-card">
+                <div class="repair-icon">🏢</div>
+                <h3>기업 · 관공서 정기 유지보수</h3>
+                <p>월 단위 정기 방문 점검으로 소모품 잔량과 부품 수명을 사전 관리하여, 갑작스러운 복사기 멈춤 없이 쾌적한 업무 환경을 유지합니다.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 진행 절차 -->
+    <section class="process-section">
+        <div class="container">
+            <div class="section-title-box">
+                <h2 class="section-title">수리 및 점검 절차</h2>
+                <p class="section-subtitle">모델명과 증상을 알려주시면 필요한 부품을 지참해 신속히 방문합니다.</p>
+            </div>
+
+            <div class="process-grid">
+                <div class="step-box">
+                    <div class="step-num">1</div>
+                    <h4>기종 · 에러 코드 접수</h4>
+                    <p>복사기 모델명과 증상(에러 코드)을 알려주시면 예상 원인과 방문 일정을 즉시 안내합니다.</p>
+                </div>
+                <div class="step-box">
+                    <div class="step-num">2</div>
+                    <h4>현장 방문 · 정밀 진단</h4>
+                    <p>엔지니어가 현장에 방문하여 급지부, 정착기, 헤드, 내부 센서 상태를 점검하고 견적을 안내합니다.</p>
+                </div>
+                <div class="step-box">
+                    <div class="step-num">3</div>
+                    <h4>부품 교체 · 클리닝 수리</h4>
+                    <p>고객 동의 후 마모 부품 교체 및 내부 클리닝을 진행하고 양면 인쇄·스캔·복사 기능을 테스트합니다.</p>
+                </div>
+                <div class="step-box">
+                    <div class="step-num">4</div>
+                    <h4>출력 확인 · 사후 관리</h4>
+                    <p>선명한 출력 품질을 함께 확인한 뒤 완료해 드리며, 추후 소모품 공급 및 정기 관리도 지원합니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 자주 묻는 질문 -->
+    <section class="container">
+        <div class="section-title-box">
+            <h2 class="section-title">자주 묻는 질문</h2>
+        </div>
+
+        <div class="faq-list">
+            <div class="faq-item">
+                <button class="faq-q">타사에서 구매했거나 약정이 끝난 복사기도 수리할 수 있나요?</button>
+                <div class="faq-a">네, 가능합니다. 구매처나 기존 관리 업체와 관계없이 엡손(AM-C4000, WF-C879R, WF-C5790 등), 캐논, 교세라, 삼성, 신도리코 등 주요 기업용 복합기·프린터 전반에 대해 현장 방문 수리와 정기 점검을 지원합니다.</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-q">인쇄물에 검은 줄이 생기거나 글자가 번져서 나와요.</button>
+                <div class="faq-a">레이저 복합기는 드럼 스크래치, 정착기(퓨저) 필름 손상 또는 전사벨트 오염이 원인인 경우가 많고, 잉크젯 복합기는 프린트 헤드 노즐 막힘이나 잉크 공급 압력 이상인 경우가 많습니다. 현장에서 테스트 출력을 통해 정확한 원인 부품만 교체·수리해 드립니다.</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-q">PC를 교체한 뒤 복합기 인쇄나 스캔 전송이 안 되는데 방문 세팅도 되나요?</button>
+                <div class="faq-a">네, 진주 전 지역 및 인근 지역 신속 출장을 통해 신규 PC 드라이버 설치, 공유기 IP 고정, 스캔 폴더(SMB) 경로 재설정까지 한 번에 깔끔하게 세팅해 드립니다.</div>
+            </div>
+        </div>
+
+        <div class="cta-box">
+            <h3>복사기·복합기 고장으로 사무실 업무가 멈추셨나요?</h3>
+            <p>전화 주시면 기종별 전문 엔지니어가 신속하게 출장 방문하여 해결해 드립니다.</p>
+            <a href="tel:055-755-7001" class="btn btn-secondary">📞 055-755-7001 바로 전화하기</a>
+        </div>
+    </section>
+
+    <!-- 푸터 -->
+    <footer id="consult">
+        <p class="footer-tel">상담 및 출장 접수: 055-755-7001 / 8660</p>
+        <p>원더시스템 | 대표자: 홍*영 | 사업자등록번호: 613-03-43577</p>
+        <p>주소: 경상남도 진주시 동부로169번길 12 윙스타워 A213호 | 이메일: ghost30@naver.com</p>
+        <p style="margin-top: 15px; font-size: 12px; color: #64748b;">© 원더시스템 (WONDER SYSTEM). All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.faq-q').forEach(btn => {
+            btn.addEventListener('click', () => {
+                btn.parentElement.classList.toggle('open');
+            });
+        });
+    </script>
+</body>
+</html>
